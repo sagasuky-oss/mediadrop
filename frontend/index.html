@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#10101b">
+  <meta name="theme-color" content="#111329">
   <meta name="description" content="Downloader media untuk konten yang Anda miliki haknya atau domain publik.">
   <title>MediaDrop — Social Media Downloader</title>
   <!-- Manifest inline: untuk PWA produksi, pastikan halaman disajikan melalui HTTPS. -->
@@ -18,13 +18,26 @@
     .options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:17px}.field select{width:100%;background:#0d0d18;color:white;border:1px solid #35354d;border-radius:12px;padding:13px 11px;font:inherit;font-size:13px;outline:none}.field select:focus{border-color:#9671ff}.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 7px}.seg{display:flex;background:#0d0d18;border:1px solid #35354d;padding:4px;border-radius:13px;margin-top:16px}.seg button{flex:1;background:transparent;color:var(--muted);border:0;border-radius:9px;padding:10px;font:700 13px system-ui}.seg button.active{background:#30254c;color:#fff;box-shadow:inset 0 0 0 1px #6d55a0}.download{width:100%;margin-top:17px;padding:15px}.progress-wrap{display:none;margin-top:14px}.progress-wrap.show{display:block}.progress-head{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:7px}.track{height:8px;background:#29293c;border-radius:99px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));border-radius:99px;transition:width .2s}
     .sectionhead{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 11px}.sectionhead h2{font-size:16px;margin:0}.clear{background:transparent;border:0;color:#a99ad5;font:600 12px system-ui;cursor:pointer}.history{display:grid;gap:9px}.empty{color:var(--muted);font-size:13px;text-align:center;padding:20px;border:1px dashed #39394e;border-radius:14px}.history-item{display:flex;align-items:center;gap:11px;padding:11px;background:#151522;border:1px solid var(--line);border-radius:13px}.history-icon{width:35px;height:35px;border-radius:11px;background:#29213f;display:grid;place-items:center;font-size:15px}.history-text{min-width:0;flex:1}.history-title{font-size:12px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.history-sub{font-size:10px;color:var(--muted);margin-top:4px}.foot{color:#77778f;font-size:11px;line-height:1.65;text-align:center;margin:25px 8px 0}.foot strong{color:#aaa4c5}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;max-width:calc(100% - 28px);padding:12px 16px;border-radius:13px;background:#25253a;border:1px solid #484863;box-shadow:0 10px 35px #0009;font-size:13px;z-index:9;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}.toast.error{border-color:#a34b62}.toast.success{border-color:#328a70}.spinner{display:inline-block;width:14px;height:14px;border:2px solid #ffffff55;border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px;margin-right:7px}@keyframes spin{to{transform:rotate(360deg)}}.hidden{display:none!important}
     @media(max-width:390px){.wrap{width:calc(100% - 22px);padding-top:20px}.card{padding:14px}.inputrow{flex-direction:column}.inputrow .btn{width:100%}.options{gap:9px}.pill{font-size:10px}}
-  </style>
+
+/* Liquid Glass redesign */
+:root{color-scheme:dark;--glass:rgba(255,255,255,.105);--glass-border:rgba(255,255,255,.19);--text:#f7f7ff;--muted:#b9bad0;--accent:#a99cff}
+body{background:radial-gradient(ellipse at 12% 8%,rgba(111,91,255,.38),transparent 38%),radial-gradient(ellipse at 90% 30%,rgba(54,174,255,.22),transparent 34%),linear-gradient(145deg,#090b19,#17152d 55%,#0b1727)!important;color:var(--text)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.035),transparent 40%,rgba(255,255,255,.025));z-index:-1}
+.container,main,.app,.panel,.card,.section,.download-box{background:rgba(255,255,255,.075)!important;border:1px solid var(--glass-border)!important;backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%);box-shadow:0 18px 55px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.13);border-radius:24px}
+input,select,textarea{background:rgba(8,10,25,.48)!important;color:#fff!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:15px!important;backdrop-filter:blur(12px)}
+button,.btn,[type=submit]{border:1px solid rgba(255,255,255,.28)!important;border-radius:16px!important;background:linear-gradient(135deg,rgba(153,133,255,.95),rgba(83,151,255,.88))!important;color:white!important;box-shadow:0 8px 24px rgba(105,107,255,.25),inset 0 1px rgba(255,255,255,.3);font-weight:650;transition:transform .18s,filter .18s}
+button:active,.btn:active,[type=submit]:active{transform:scale(.98);filter:brightness(1.12)}
+header,nav{background:rgba(255,255,255,.055)!important;backdrop-filter:blur(22px);border-color:rgba(255,255,255,.12)!important}
+small,.muted,.hint{color:var(--muted)!important}
+@media(max-width:600px){.container,main,.app{border-radius:22px!important;margin:12px!important;padding:18px!important}h1{letter-spacing:-.04em}}
+
+</style>
 </head>
 <body>
   <main class="wrap">
     <header class="top"><div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg></span>MediaDrop</div><span class="pill">✦ MEDIA TOOL</span></header>
     <h1>Unduh media,<br><span class="grad">lebih sederhana.</span></h1>
-    <p class="lead">Tempel tautan konten yang Anda miliki haknya atau tersedia di domain publik. Pilih format, lalu proses melalui server Anda.</p>
+    <p class="lead">Tempel tautan konten yang Anda miliki haknya atau tersedia di domain publik, lalu unduh audio MP3.</p>
     <section class="card">
       <label class="label" for="urlInput">Tautan media</label>
       <div class="inputrow"><input id="urlInput" class="url" type="url" inputmode="url" autocomplete="url" placeholder="https://..." aria-label="Tautan media"><button id="infoBtn" class="btn">Ambil Media</button></div>
@@ -35,7 +48,7 @@
         <div class="meta"><div id="mediaTitle" class="title"></div><div id="mediaDuration" class="duration"></div></div>
       </div>
       <div id="controls" class="hidden">
-        <div class="seg" role="group" aria-label="Format media"><button id="mp3Btn" class="active" type="button">♫ MP3 Audio</button><button id="mp4Btn" type="button">▣ MP4 Video</button></div>
+        <div class="label" style="margin-top:16px">Format: MP3 Audio</div>
         <div class="options"><div class="field"><label for="quality">Kualitas</label><select id="quality"></select></div><div class="field"><label>Platform</label><div id="platformRead" class="url" style="padding:12px 10px;font-size:12px">—</div></div></div>
         <button id="downloadBtn" class="btn download" disabled>Download</button>
         <div id="progressWrap" class="progress-wrap"><div class="progress-head"><span id="progressText">Menyiapkan download…</span><span id="progressPct">0%</span></div><div class="track"><div id="bar" class="bar"></div></div></div>
@@ -50,7 +63,7 @@
 (() => {
   "use strict";
   // Ganti URL ini saat frontend dan backend berada pada domain berbeda.
-  const API_BASE = (window.MEDiadrop_API_BASE || "").replace(/\/$/, "");
+  const API_BASE = (window.MEDiadrop_API_BASE || "http://127.0.0.1:3000").replace(/\/$/, "");
   const $ = id => document.getElementById(id);
   const els = {url:$("urlInput"),detect:$("detect"),info:$("infoBtn"),preview:$("preview"),thumb:$("thumb"),title:$("mediaTitle"),duration:$("mediaDuration"),controls:$("controls"),quality:$("quality"),platform:$("platformRead"),download:$("downloadBtn"),progress:$("progressWrap"),bar:$("bar"),pct:$("progressPct"),progressText:$("progressText"),toast:$("toast")};
   let platform = null, format = "mp3", mediaInfo = null, busy = false, toastTimer = null;
@@ -65,10 +78,19 @@
   }
   function validPlatformUrl(raw, p) {
     if (!p) return false;
-    const u = new URL(raw.trim());
-    if (p.name==="YouTube") return /^(\/(watch|shorts|live|embed)\/?|\/?$)/.test(u.pathname) && (u.hostname.includes("youtu.be") ? u.pathname.length>1 : !!(u.searchParams.get("v") || /^\/(shorts|live|embed)\//.test(u.pathname) || u.pathname==="/"));
-    if (p.name==="TikTok") return /^\/(@[^/]+\/video\/\d+|t\/[A-Za-z0-9]+|share\/video\/\d+)/.test(u.pathname) || /^\/?$/.test(u.pathname);
-    return /^\/(p|reel|reels|tv)\/[A-Za-z0-9_-]+\/?/.test(u.pathname);
+    let u;
+    try { u = new URL(raw.trim()); } catch { return false; }
+    const path = u.pathname;
+    if (p.name === "YouTube") {
+      if (u.hostname === "youtu.be" || u.hostname === "www.youtu.be")
+        return /^\/[A-Za-z0-9_-]{6,}$/.test(path);
+      return !!u.searchParams.get("v") || /^\/(shorts|live|embed)\/[A-Za-z0-9_-]{6,}/.test(path);
+    }
+    if (p.name === "TikTok") {
+      if (/^(vm|vt)\.tiktok\.com$/.test(u.hostname)) return /^\/[A-Za-z0-9_-]+\/?$/.test(path);
+      return /^\/@[^/]+\/video\/\d+\/?$/.test(path) || /^\/(t\/[A-Za-z0-9_-]+|share\/video\/\d+)\/?$/.test(path);
+    }
+    return /^\/(p|reel|reels|tv)\/[A-Za-z0-9_-]+\/?$/.test(path);
   }
   function notify(msg,type="success") { els.toast.textContent=msg; els.toast.className="toast show "+type; clearTimeout(toastTimer); toastTimer=setTimeout(()=>els.toast.className="toast",3300); }
   function setBusy(v) { busy=v; els.info.disabled=v; els.download.disabled=v||!mediaInfo; els.info.innerHTML=v?'<span class="spinner"></span>Memproses…':"Ambil Media"; }
@@ -80,8 +102,8 @@
     if (!platform) { mediaInfo=null; els.controls.classList.add("hidden"); els.preview.classList.remove("show"); }
   }
   function setQuality() {
-    const values=format==="mp3"?["128","192","320"]:["360","480","720","1080"];
-    els.quality.innerHTML=values.map(v=>`<option value="${v}">${v} ${format==="mp3"?"kbps":"p"}</option>`).join("");
+    const values=["128","192","320"];
+    els.quality.innerHTML=values.map(v=>`<option value="${v}">${v} kbps</option>`).join("");
   }
   function renderHistory() {
     const items=JSON.parse(localStorage.getItem("mediadrop_history")||"[]");
@@ -110,9 +132,6 @@
     } catch(e) { els.preview.classList.remove("show"); notify(e.message.includes("Failed to fetch")?"Server tidak dapat dijangkau. Periksa koneksi/API.":e.message,"error"); }
     finally { setBusy(false); }
   }
-  function setFormat(f) {
-    format=f; $("mp3Btn").classList.toggle("active",f==="mp3"); $("mp4Btn").classList.toggle("active",f==="mp4"); setQuality();
-  }
   async function downloadMedia() {
     if (!mediaInfo || busy) return;
     setBusy(true); els.progress.classList.add("show"); els.bar.style.width="8%"; els.pct.textContent="…"; els.progressText.textContent="Server sedang menyiapkan file…";
@@ -136,7 +155,6 @@
     finally { setBusy(false); setTimeout(()=>els.progress.classList.remove("show"),1800); }
   }
   els.url.addEventListener("input",updateDetect); els.info.addEventListener("click",getInfo);
-  $("mp3Btn").addEventListener("click",()=>setFormat("mp3")); $("mp4Btn").addEventListener("click",()=>setFormat("mp4"));
   els.download.addEventListener("click",downloadMedia);
   $("clearHistory").addEventListener("click",()=>{localStorage.removeItem("mediadrop_history");renderHistory();notify("Riwayat dihapus.");});
   renderHistory(); setQuality();
